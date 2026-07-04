@@ -1,0 +1,58 @@
+services:
+  - type: web
+    name: klas-syria-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRE
+        value: 7d
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: ADMIN_URL
+        sync: false
+      - key: SHAMCASH_MERCHANT_ID
+        sync: false
+      - key: SHAMCASH_API_KEY
+        sync: false
+      - key: SHAMCASH_SECRET_KEY
+        sync: false
+      - key: SHAMCASH_BASE_URL
+        value: https://api.shamcash.com/v1
+      - key: SHAMCASH_CALLBACK_URL
+        sync: false
+      - key: SHAMCASH_SUCCESS_URL
+        sync: false
+      - key: SHAMCASH_FAIL_URL
+        sync: false
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_WHATSAPP_FROM
+        sync: false
+      - key: ENCRYPTION_KEY
+        generateValue: true
+      - key: RATE_LIMIT_MAX
+        value: 100
+      - key: OTP_EXPIRES_MINUTES
+        value: 5
+      - key: MAX_LOGIN_ATTEMPTS
+        value: 5
+      - key: DEFAULT_CURRENCY
+        value: SYP
