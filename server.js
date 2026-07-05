@@ -31,7 +31,17 @@ const analyticsRouter = require('./routes/analytics');
 const app = express();
 
 // ── Connect DB ────────────────────────────────────────
-connectDB();
+connectDB().then(async () => {
+  try {
+    const Admin = mongoose.model("Admin");
+    const count = await Admin.countDocuments();
+    if (count === 0) {
+      console.log("🌱 No admin — running auto-seed...");
+      const { execSync } = require("child_process");
+      execSync("node config/seed.js", { stdio: "inherit", cwd: __dirname });
+    }
+  } catch(e) { console.log("⚠️ Seed skipped:", e.message); }
+});
 
 // ── Trust proxy (Render / Netlify / CF) ──────────────
 app.set('trust proxy', 1);
